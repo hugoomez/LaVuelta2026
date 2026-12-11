@@ -1,0 +1,412 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Vall d'Alba - Aramón Valdelinares</name>
+    <Placemark>
+      <name>Salida</name>
+      <description>Km 0</description>
+      <Point>
+        <coordinates>-0.0109,40.1326,251</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff0000ff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 1</name>
+      <description>Km 7.3</description>
+      <Point>
+        <coordinates>-0.0599,40.1359,231</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 2</name>
+      <description>Km 14.5</description>
+      <Point>
+        <coordinates>-0.1057,40.1630,245</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 3</name>
+      <description>Km 21.5</description>
+      <Point>
+        <coordinates>-0.1766,40.1568,390</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 4</name>
+      <description>Km 28.6</description>
+      <Point>
+        <coordinates>-0.1737,40.1190,459</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 5</name>
+      <description>Km 35.7</description>
+      <Point>
+        <coordinates>-0.2266,40.1168,361</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 6</name>
+      <description>Km 42.8</description>
+      <Point>
+        <coordinates>-0.2807,40.1344,579</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 7</name>
+      <description>Km 50.0</description>
+      <Point>
+        <coordinates>-0.3264,40.1412,865</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de montaña</name>
+      <description>Km 52.2 - Categoría 2</description>
+      <Point>
+        <coordinates>-0.3504,40.1412,985</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ff00</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 8</name>
+      <description>Km 57.1</description>
+      <Point>
+        <coordinates>-0.3785,40.1285,797</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 9</name>
+      <description>Km 64.2</description>
+      <Point>
+        <coordinates>-0.4046,40.1300,694</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de montaña</name>
+      <description>Km 66.5 - Categoría 3</description>
+      <Point>
+        <coordinates>-0.4222,40.1318,817</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ff00</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 10</name>
+      <description>Km 71.3</description>
+      <Point>
+        <coordinates>-0.4538,40.1226,782</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 11</name>
+      <description>Km 78.6</description>
+      <Point>
+        <coordinates>-0.4986,40.0990,613</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 12</name>
+      <description>Km 85.6</description>
+      <Point>
+        <coordinates>-0.5396,40.0808,530</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 13</name>
+      <description>Km 92.7</description>
+      <Point>
+        <coordinates>-0.5819,40.1022,662</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 14</name>
+      <description>Km 99.9</description>
+      <Point>
+        <coordinates>-0.6244,40.1361,669</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de montaña</name>
+      <description>Km 104.9 - Categoría 3</description>
+      <Point>
+        <coordinates>-0.6214,40.1748,1003</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ff00</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 15</name>
+      <description>Km 107.0</description>
+      <Point>
+        <coordinates>-0.6350,40.1802,981</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 16</name>
+      <description>Km 114.2</description>
+      <Point>
+        <coordinates>-0.6874,40.2074,979</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 17</name>
+      <description>Km 121.3</description>
+      <Point>
+        <coordinates>-0.7408,40.2425,1074</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Sprint intermedio</name>
+      <description>Km 123.3</description>
+      <Point>
+        <coordinates>-0.7515,40.2545,1049</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ffff0000</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 18</name>
+      <description>Km 128.4</description>
+      <Point>
+        <coordinates>-0.7245,40.2876,1225</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 19</name>
+      <description>Km 135.5</description>
+      <Point>
+        <coordinates>-0.7140,40.3375,1498</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de montaña</name>
+      <description>Km 136.3 - Categoría 2</description>
+      <Point>
+        <coordinates>-0.7096,40.3450,1562</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ff00</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Punto 20</name>
+      <description>Km 142.7</description>
+      <Point>
+        <coordinates>-0.6828,40.3727,1497</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ffff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Puerto de montaña</name>
+      <description>Km 149.8 - Categoría 1</description>
+      <Point>
+        <coordinates>-0.6318,40.3781,1963</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff00ff00</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Meta</name>
+      <description>Llegada</description>
+      <Point>
+        <coordinates>-0.6318,40.3781,1963</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </Point>
+      <Style>
+        <IconStyle>
+          <color>ff0000ff</color>
+        </IconStyle>
+      </Style>
+    </Placemark>
+    <Placemark>
+      <name>Vall d'Alba - Aramón Valdelinares</name>
+      <LineString>
+        <extrude>1</extrude>
+        <tessellate>1</tessellate>
+        <coordinates>-0.0109,40.1326,251
+-0.0599,40.1359,231
+-0.1057,40.1630,245
+-0.1766,40.1568,390
+-0.1737,40.1190,459
+-0.2266,40.1168,361
+-0.2807,40.1344,579
+-0.3264,40.1412,865
+-0.3504,40.1412,985
+-0.3785,40.1285,797
+-0.4046,40.1300,694
+-0.4222,40.1318,817
+-0.4538,40.1226,782
+-0.4986,40.0990,613
+-0.5396,40.0808,530
+-0.5819,40.1022,662
+-0.6244,40.1361,669
+-0.6214,40.1748,1003
+-0.6350,40.1802,981
+-0.6874,40.2074,979
+-0.7408,40.2425,1074
+-0.7515,40.2545,1049
+-0.7245,40.2876,1225
+-0.7140,40.3375,1498
+-0.7096,40.3450,1562
+-0.6828,40.3727,1497
+-0.6318,40.3781,1963
+-0.6318,40.3781,1963</coordinates>
+        <altitudeMode>clampToGround</altitudeMode>
+      </LineString>
+      <Style>
+        <LineStyle>
+          <color>ff0000ff</color>
+          <width>4</width>
+        </LineStyle>
+      </Style>
+    </Placemark>
+  </Document>
+</kml>

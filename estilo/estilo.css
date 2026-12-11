@@ -1,0 +1,139 @@
+/* Hoja de estilos estilo.css del proyecto LaVuelta2026 */
+/* Autor: Hugo Gómez García - UO306270 */
+
+/* Gama cromática
+   Color principal: #13315C
+      o Contraste de 10.56:1 con color secundario (AAA) - combinación válida
+      o Contraste de 12.95:1 con color blanco (AAA) - combinación válida
+      o Contraste de 1.62:1 con color negro (NO CONTRASTA) - se descarta la combinación
+   Color secundario: #FFE5B4
+      o Contraste de 10.56:1 con color principal (AAA) - combinación válida
+      o Contraste de 17.12:1 con color negro (AAA) - combinación válida
+      o Contraste de 1.23:1 con color blanco (NO CONTRASTA) - se descarta la combinación
+   Color blanco: #FFFFFF
+      o Contraste de 21:1 con color negro (AAA) - combinación válida
+      o Contraste de 12.95:1 con color principal (AAA) - combinación válida
+      o Contraste de 1.23:1 con color secundario (NO CONTRASTA) - se descarta la combinación
+   Color negro: #000000
+      o Contraste de 21:1 con color blanco (AAA) - combinación válida
+      o Contraste de 17.12:1 con color secundario (AAA) - combinación válida
+      o Contraste de 1.62:1 con color principal (NO CONTRASTA) - se descarta la combinación
+   Color resaltado: #FFFF00 (fondo de los resultados del buscador, elemento mark)
+      o Contraste de 19.56:1 con color negro (AAA) - combinación válida
+      o Contraste de 12.06:1 con color principal (AAA) - combinación válida
+      o Contraste de 1.07:1 con color blanco (NO CONTRASTA) - se descarta la combinación
+   Herramienta de comprobación: https://webaim.org/resources/contrastchecker/
+*/
+
+/* Especificidad: 010 */
+:root {
+    --color-principal: #13315C;
+    --color-secundario: #FFE5B4;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+    --color-resaltado: #FFFF00;
+}
+
+/* Especificidad: 001 */
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+}
+
+/* Especificidad: 001, 001 */
+header,
+footer {
+    color: var(--color-blanco);
+    background-color: var(--color-principal);
+}
+
+/* Enlaces: el navegador les asigna un color propio, por lo que no heredan el color del padre */
+/* Color principal sobre el fondo blanco de body (12.95:1 AAA) */
+/* Especificidad: 001 */
+a {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Enlaces de la cabecera y el pie: color blanco sobre el fondo principal (12.95:1 AAA) */
+/* Especificidad: 002, 002 */
+header a,
+footer a {
+    color: var(--color-blanco); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration: none;
+}
+
+/* Opción actual del menú de navegación: color principal sobre secundario (10.56:1 AAA) */
+/* Especificidad: 012 */
+header a[aria-current="page"] {
+    color: var(--color-principal);
+    background-color: var(--color-secundario);
+    font-weight: bold;
+    padding: 0.2em 0.5em;
+}
+
+/* El h1 solo aparece en header, por lo que hereda de él el color blanco sobre principal */
+/* Especificidad: 001, 001, 001, 001, 001, 002 */
+h2,
+h3,
+h4,
+h5,
+h6,
+thead th {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
+}
+
+/* Especificidad: 001 */
+mark {
+    color: var(--color-negro);
+    background-color: var(--color-resaltado);
+}
+
+/* Migas de navegación */
+/* Especificidad: 003 */
+body > nav > ol {
+    font-size: 0.8em;
+    list-style: none;
+    padding-left: 1em;
+}
+
+/* Especificidad: 004 */
+body > nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 014 */
+body > nav > ol > li:last-child {
+    font-weight: bold;
+}
+
+/* Datos personales del ciclista */
+/* Especificidad: 014, 014 */
+section:has(picture) > ul > li:first-child,
+section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/* Especificidad: 014, 014 */
+section:has(picture) > ul > li:first-child,
+section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+/* Tabla de resultados */
+/* Especificidad: 001 */
+table {
+    border-collapse: collapse;
+}
+
+/* Especificidad: 001, 001 */
+th,
+td {
+    border: 0.1em solid var(--color-principal);
+    padding: 0.3em 0.6em;
+}

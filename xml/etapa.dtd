@@ -1,0 +1,78 @@
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidad CDATA #FIXED "km">
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT tiempoGanador (#PCDATA)>
+<!ELEMENT velocidadMedia (#PCDATA)>
+<!ATTLIST velocidadMedia unidad CDATA #FIXED "km/h">
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidad CDATA #FIXED "m">
+<!ELEMENT lugarSalida (#PCDATA)>
+<!ELEMENT lugarLlegada (#PCDATA)>
+<!ELEMENT tipoEtapa (#PCDATA)>
+
+<!ELEMENT referencias (referencia1, referencia2, referencia3, referencia4?, referencia5?)>
+<!ELEMENT referencia1 (#PCDATA)>
+<!ELEMENT referencia2 (#PCDATA)>
+<!ELEMENT referencia3 (#PCDATA)>
+<!ELEMENT referencia4 (#PCDATA)>
+<!ELEMENT referencia5 (#PCDATA)>
+
+<!ELEMENT galeriaFotos (foto1, foto2, foto3, foto4, foto5)>
+<!ELEMENT foto1 (#PCDATA)>
+<!ELEMENT foto2 (#PCDATA)>
+<!ELEMENT foto3 (#PCDATA)>
+<!ELEMENT foto4 (#PCDATA)>
+<!ELEMENT foto5 (#PCDATA)>
+
+<!ELEMENT galeriaVideos (video1, video2, video3)>
+<!ELEMENT video1 (#PCDATA)>
+<!ELEMENT video2 (#PCDATA)>
+<!ELEMENT video3 (#PCDATA)>
+
+<!ELEMENT galeriaSonidos (sonido1, sonido2, sonido3)>
+<!ELEMENT sonido1 (#PCDATA)>
+<!ELEMENT sonido2 (#PCDATA)>
+<!ELEMENT sonido3 (#PCDATA)>
+
+<!ELEMENT coordenadasSalida (longitudGeo, latitudGeo, altitud)>
+<!ELEMENT coordenadasLlegada (longitudGeo, latitudGeo, altitud)>
+<!ELEMENT longitudGeo (#PCDATA)>
+<!ATTLIST longitudGeo unidad CDATA #FIXED "grados">
+<!ELEMENT latitudGeo (#PCDATA)>
+<!ATTLIST latitudGeo unidad CDATA #FIXED "grados">
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidad CDATA #FIXED "m">
+
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidad CDATA #FIXED "km">
+<!ELEMENT hitos (puertoMontana*, sprintIntermedio*, sprintBonificado*, puntoAnonimo*)>
+<!ELEMENT puertoMontana (longitudGeo, latitudGeo, altitud, distancia)>
+<!ATTLIST puertoMontana categoria CDATA #REQUIRED>
+<!ELEMENT sprintIntermedio (longitudGeo, latitudGeo, altitud, distancia)>
+<!ELEMENT sprintBonificado (longitudGeo, latitudGeo, altitud, distancia)>
+<!ELEMENT puntoAnonimo (longitudGeo, latitudGeo, altitud, distancia)>
+<!ATTLIST puntoAnonimo nombre CDATA #IMPLIED>
+
+<!ELEMENT clasificacionEtapa (primero, segundo, tercero)>
+<!ELEMENT clasificacionGeneral (primero, segundo, tercero)>
+<!ELEMENT clasificacionEquipos (primeroEquipo, segundoEquipo, terceroEquipo)>
+
+<!ELEMENT primero (#PCDATA)>
+<!ELEMENT segundo (#PCDATA)>
+<!ATTLIST segundo diferencia CDATA #REQUIRED>
+<!ELEMENT tercero (#PCDATA)>
+<!ATTLIST tercero diferencia CDATA #REQUIRED>
+
+<!ELEMENT primeroEquipo (#PCDATA)>
+<!ELEMENT segundoEquipo (#PCDATA)>
+<!ATTLIST segundoEquipo diferencia CDATA #REQUIRED>
+<!ELEMENT terceroEquipo (#PCDATA)>
+<!ATTLIST terceroEquipo diferencia CDATA #REQUIRED>
+
+<!ELEMENT etapa (nombre, numero, longitud, fecha, tiempoGanador, velocidadMedia, desnivel,
+                 lugarSalida, lugarLlegada, tipoEtapa, referencias,
+                 galeriaFotos, galeriaVideos, galeriaSonidos,
+                 coordenadasSalida, coordenadasLlegada, hitos,
+                 clasificacionEtapa, clasificacionGeneral, clasificacionEquipos)>

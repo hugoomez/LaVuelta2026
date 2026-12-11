@@ -1,0 +1,276 @@
+/* Hoja de estilos layout.css del proyecto LaVuelta2026 */
+/* Autor: Hugo Gómez García - UO306270 */
+
+/* Posicionamiento general del proyecto (Grid Layout con áreas) */
+/* Especificidad: 001 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-areas:
+        "cabecera"
+        "herramientas"
+        "migas"
+        "contenido"
+        "pie";
+    grid-template-rows: auto auto auto 1fr auto;
+}
+
+/* Especificidad: 002 */
+body > header {
+    grid-area: cabecera;
+}
+
+/* Herramientas (Flexbox): buscador y enlace Admin en una fila, alineados a la derecha */
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: 0.5em 1em;
+}
+
+/* Especificidad: 001 */
+search {
+    border: 0.1em solid;
+    padding: 0.3em 0.5em;
+}
+
+/* Iconos del buscador y del enlace Admin centrados verticalmente con el texto */
+/* Especificidad: 003, 003 */
+search > label > img,
+div:has(search) > a > img {
+    vertical-align: middle;
+}
+
+/* Migas de navegación: único nav hijo directo de body (el menú está dentro de header) */
+/* Especificidad: 002 */
+body > nav {
+    grid-area: migas;
+}
+
+/* Especificidad: 002 */
+body > main {
+    grid-area: contenido;
+    padding: 0 1em;
+}
+
+/* Especificidad: 002 */
+body > footer {
+    grid-area: pie;
+}
+
+/* Cabecera (Flexbox): título en un extremo y menú de navegación en el opuesto */
+/* Especificidad: 001 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1em;
+}
+
+/* Especificidad: 002 */
+header > button {
+    display: none;
+}
+
+/* Especificidad: 002 */
+header > nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Pie (Flexbox): información en una columna centrada */
+/* Especificidad: 001 */
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+    padding: 1em;
+}
+
+/* Especificidad: 002 */
+footer > p {
+    margin: 0;
+}
+
+/* Datos personales del ciclista (Flexbox): título arriba, fotografía a la izquierda y datos a la derecha */
+/* Especificidad: 002 */
+section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2em;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 003 */
+section:has(picture) > ul {
+    order: 2;
+    list-style: none;
+}
+
+/* Multimedia (Flexbox): título, texto, vídeo y audio en una columna */
+/* Especificidad: 002 */
+section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Alineación de corredores (Grid Layout): cuadrícula de 4 columnas */
+/* Especificidad: 003 */
+section:has(article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 004 */
+section:has(article + article) > h3 {
+    grid-column: 1 / -1;
+}
+
+/* Formulario de juegos (Flexbox): cada pregunta en una fila y su respuesta debajo */
+/* Especificidad: 001 */
+form {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+}
+
+/* Especificidad: 003 */
+form > fieldset > button {
+    align-self: center;
+}
+
+/* Mapa dinámico de la etapa: el contenedor div necesita una altura explícita para que se muestre el mapa */
+/* Especificidad: 003 */
+main > section > div {
+    width: 40em;
+    max-width: 100%;
+    height: 30em;
+}
+
+/* Adaptabilidad: tabletas */
+@media (max-width: 1024px) {
+    /* Especificidad: 001, 002 */
+    header,
+    div:has(search) {
+        flex-direction: column;
+        padding-bottom: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 */
+    }
+
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 1em;
+    }
+
+    /* Especificidad: 002 */
+    header > nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        align-self: stretch;
+        justify-content: space-around;
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column;
+        gap: 1.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+    }
+
+    /* Especificidad: 002 */
+    body > nav {
+        display: none;
+    }
+
+    /* Especificidad: 003 */
+    section:has(article + article) {
+        grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+}
+
+/* Adaptabilidad: móviles */
+@media (max-width: 768px) {
+    /* Especificidad: 002 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        margin-bottom: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em de la media query de tabletas */
+    }
+
+    /* Especificidad: 002 */
+    header > nav {
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        flex-direction: column;
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original column de header > nav */
+        gap: 1.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+    }
+
+    /* Especificidad: 003 */
+    section:has(article + article) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+    /* Especificidad: 003, 003 */
+    section:has(video) > video,
+    section:has(video) > audio {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Especificidad: 003 */
+    article h2 + img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Imágenes de la etapa (multimedia y altimetría) */
+    /* Especificidad: 003 */
+    main > section > img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Especificidad: 003 */
+    main > section > div {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 40em */
+        height: 20em; /*ADVERTENCIA: redefinición de la propiedad con valor original 30em */
+    }
+}

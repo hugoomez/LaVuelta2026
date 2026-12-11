@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<etapa xmlns="http://www.uniovi.es"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.uniovi.es etapa.xsd">
+    <nombre>Vall d'Alba - Aramón Valdelinares</nombre>
+    <numero>7</numero>
+    <longitud unidad="km">149.8</longitud>
+    <fecha>2026-08-28</fecha>
+    <tiempoGanador>PT4H12M35S</tiempoGanador>
+    <velocidadMedia unidad="km/h">35.58</velocidadMedia>
+    <desnivel unidad="m">3685</desnivel>
+    <lugarSalida>Vall d'Alba</lugarSalida>
+    <lugarLlegada>Aramón Valdelinares</lugarLlegada>
+    <tipoEtapa>montaña</tipoEtapa>
+
+    <referencias>
+        <referencia1>https://es.wikipedia.org/wiki/Vall_d%27Alba</referencia1>
+        <referencia2>https://es.wikipedia.org/wiki/Valdelinares</referencia2>
+        <referencia3>https://www.lavuelta.es/es/etapas</referencia3>
+        <referencia4>https://www.aramonvaldelinares.com</referencia4>
+        <referencia5>https://es.wikipedia.org/wiki/Comarca_de_G%C3%BAdar-Javalambre</referencia5>
+    </referencias>
+
+    <galeriaFotos>
+        <foto1>multimedia/Aficionados.jpg</foto1>
+        <foto2>multimedia/Rampa.jpg</foto2>
+        <foto3>multimedia/Escenario.jpg</foto3>
+        <foto4>multimedia/CasinoMontecarlo.jpg</foto4>
+        <foto5>multimedia/CorredorNSN.jpg</foto5>
+    </galeriaFotos>
+
+    <galeriaVideos>
+        <video1>multimedia/LlegadaEquipos.mp4</video1>
+        <video2>multimedia/EscenarioPresentacion.mp4</video2>
+        <video3>multimedia/CorredoresNSN.mp4</video3>
+    </galeriaVideos>
+
+    <galeriaSonidos>
+        <sonido1>multimedia/AmbientePresentacion.mp3</sonido1>
+        <sonido2>multimedia/HistoriaEquipoParte1.mp3</sonido2>
+        <sonido3>multimedia/HistoriaEquipoParte2.mp3</sonido3>
+    </galeriaSonidos>
+
+    <coordenadasSalida>
+        <longitudGeo unidad="grados">-0.0109</longitudGeo>
+        <latitudGeo unidad="grados">40.1326</latitudGeo>
+        <altitud unidad="m">251</altitud>
+    </coordenadasSalida>
+
+    <coordenadasLlegada>
+        <longitudGeo unidad="grados">-0.6318</longitudGeo>
+        <latitudGeo unidad="grados">40.3781</latitudGeo>
+        <altitud unidad="m">1963</altitud>
+    </coordenadasLlegada>
+
+    <hitos>
+        <puertoMontana categoria="2">
+            <longitudGeo unidad="grados">-0.3504</longitudGeo>
+            <latitudGeo unidad="grados">40.1412</latitudGeo>
+            <altitud unidad="m">985</altitud>
+            <distancia unidad="km">52.2</distancia>
+        </puertoMontana>
+
+        <puertoMontana categoria="3">
+            <longitudGeo unidad="grados">-0.4222</longitudGeo>
+            <latitudGeo unidad="grados">40.1318</latitudGeo>
+            <altitud unidad="m">817</altitud>
+            <distancia unidad="km">66.5</distancia>
+        </puertoMontana>
+
+        <puertoMontana categoria="3">
+            <longitudGeo unidad="grados">-0.6214</longitudGeo>
+            <latitudGeo unidad="grados">40.1748</latitudGeo>
+            <altitud unidad="m">1003</altitud>
+            <distancia unidad="km">104.9</distancia>
+        </puertoMontana>
+
+        <puertoMontana categoria="2">
+            <longitudGeo unidad="grados">-0.7096</longitudGeo>
+            <latitudGeo unidad="grados">40.3450</latitudGeo>
+            <altitud unidad="m">1562</altitud>
+            <distancia unidad="km">136.3</distancia>
+        </puertoMontana>
+
+        <puertoMontana categoria="1">
+            <longitudGeo unidad="grados">-0.6318</longitudGeo>
+            <latitudGeo unidad="grados">40.3781</latitudGeo>
+            <altitud unidad="m">1963</altitud>
+            <distancia unidad="km">149.8</distancia>
+        </puertoMontana>
+
+        <sprintIntermedio>
+            <longitudGeo unidad="grados">-0.7515</longitudGeo>
+            <latitudGeo unidad="grados">40.2545</latitudGeo>
+            <altitud unidad="m">1049</altitud>
+            <distancia unidad="km">123.3</distancia>
+        </sprintIntermedio>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.0599</longitudGeo>
+            <latitudGeo unidad="grados">40.1359</latitudGeo>
+            <altitud unidad="m">231</altitud>
+            <distancia unidad="km">7.3</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.1057</longitudGeo>
+            <latitudGeo unidad="grados">40.1630</latitudGeo>
+            <altitud unidad="m">245</altitud>
+            <distancia unidad="km">14.5</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.1766</longitudGeo>
+            <latitudGeo unidad="grados">40.1568</latitudGeo>
+            <altitud unidad="m">390</altitud>
+            <distancia unidad="km">21.5</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.1737</longitudGeo>
+            <latitudGeo unidad="grados">40.1190</latitudGeo>
+            <altitud unidad="m">459</altitud>
+            <distancia unidad="km">28.6</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.2266</longitudGeo>
+            <latitudGeo unidad="grados">40.1168</latitudGeo>
+            <altitud unidad="m">361</altitud>
+            <distancia unidad="km">35.7</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.2807</longitudGeo>
+            <latitudGeo unidad="grados">40.1344</latitudGeo>
+            <altitud unidad="m">579</altitud>
+            <distancia unidad="km">42.8</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.3264</longitudGeo>
+            <latitudGeo unidad="grados">40.1412</latitudGeo>
+            <altitud unidad="m">865</altitud>
+            <distancia unidad="km">50.0</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.3785</longitudGeo>
+            <latitudGeo unidad="grados">40.1285</latitudGeo>
+            <altitud unidad="m">797</altitud>
+            <distancia unidad="km">57.1</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.4046</longitudGeo>
+            <latitudGeo unidad="grados">40.1300</latitudGeo>
+            <altitud unidad="m">694</altitud>
+            <distancia unidad="km">64.2</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.4538</longitudGeo>
+            <latitudGeo unidad="grados">40.1226</latitudGeo>
+            <altitud unidad="m">782</altitud>
+            <distancia unidad="km">71.3</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.4986</longitudGeo>
+            <latitudGeo unidad="grados">40.0990</latitudGeo>
+            <altitud unidad="m">613</altitud>
+            <distancia unidad="km">78.6</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.5396</longitudGeo>
+            <latitudGeo unidad="grados">40.0808</latitudGeo>
+            <altitud unidad="m">530</altitud>
+            <distancia unidad="km">85.6</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.5819</longitudGeo>
+            <latitudGeo unidad="grados">40.1022</latitudGeo>
+            <altitud unidad="m">662</altitud>
+            <distancia unidad="km">92.7</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.6244</longitudGeo>
+            <latitudGeo unidad="grados">40.1361</latitudGeo>
+            <altitud unidad="m">669</altitud>
+            <distancia unidad="km">99.9</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.6350</longitudGeo>
+            <latitudGeo unidad="grados">40.1802</latitudGeo>
+            <altitud unidad="m">981</altitud>
+            <distancia unidad="km">107.0</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.6874</longitudGeo>
+            <latitudGeo unidad="grados">40.2074</latitudGeo>
+            <altitud unidad="m">979</altitud>
+            <distancia unidad="km">114.2</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.7408</longitudGeo>
+            <latitudGeo unidad="grados">40.2425</latitudGeo>
+            <altitud unidad="m">1074</altitud>
+            <distancia unidad="km">121.3</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.7245</longitudGeo>
+            <latitudGeo unidad="grados">40.2876</latitudGeo>
+            <altitud unidad="m">1225</altitud>
+            <distancia unidad="km">128.4</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.7140</longitudGeo>
+            <latitudGeo unidad="grados">40.3375</latitudGeo>
+            <altitud unidad="m">1498</altitud>
+            <distancia unidad="km">135.5</distancia>
+        </puntoAnonimo>
+
+        <puntoAnonimo>
+            <longitudGeo unidad="grados">-0.6828</longitudGeo>
+            <latitudGeo unidad="grados">40.3727</latitudGeo>
+            <altitud unidad="m">1497</altitud>
+            <distancia unidad="km">142.7</distancia>
+        </puntoAnonimo>
+    </hitos>
+
+    <clasificacionEtapa>
+        <primero>Corredor Uno</primero>
+        <segundo diferencia="PT24S">Corredor Dos</segundo>
+        <tercero diferencia="PT41S">Corredor Tres</tercero>
+    </clasificacionEtapa>
+
+    <clasificacionGeneral>
+        <primero>Corredor Uno</primero>
+        <segundo diferencia="PT18S">Corredor Cuatro</segundo>
+        <tercero diferencia="PT52S">Corredor Dos</tercero>
+    </clasificacionGeneral>
+
+    <clasificacionEquipos>
+        <primeroEquipo>Equipo A</primeroEquipo>
+        <segundoEquipo diferencia="PT1M5S">Equipo B</segundoEquipo>
+        <terceroEquipo diferencia="PT2M30S">Equipo C</terceroEquipo>
+    </clasificacionEquipos>
+</etapa>

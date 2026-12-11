@@ -1,0 +1,152 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ciclista</title>
+
+    <meta name="author" content="Hugo Gómez García" />
+    <meta name="description" content="Documento ciclista.html del proyecto LaVuelta2026 " />
+    
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" href="multimedia/favicon.ico" />
+
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+   <!-- contenido de ciclista.html  -->
+    <header>
+        <h1><a href="index.html" title="Página de inicio">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio">Inicio</a>
+            <a href="ciclista.html" aria-current="page" title="Página de ciclista">Ciclista</a>
+            <a href="equipo.html" title="Página de equipo">Equipo</a>
+            <a href="etapa.html" title="Página de etapa">Etapa</a>
+            <a href="meteorologia.html" title="Página de meteorologia">Meteorología</a>
+            <a href="clasificaciones.php" title="Página de clasificaciones">Clasificaciones</a>
+            <a href="juegos.html" title="Página de juegos">Juegos</a>
+            <a href="ayuda.html" title="Página de ayuda">Ayuda</a>
+        </nav>
+    </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona privada de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
+
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página de inicio">Inicio</a></li>
+            <li aria-hidden="true">&gt;&gt;</li>
+            <li>Ciclista</li>
+        </ol>
+    </nav>
+
+    <main>
+        <h2>Nicholas Schultz</h2>
+
+        <section>
+            <h3>Datos personales</h3>
+            <ul>
+                <li>Nicholas Schultz</li>
+                <li>13/09/1994</li>
+                <li>Australia</li>
+                <li>NSN Cycling Team</li>
+                <li>Dorsal 117</li>
+            </ul>
+
+            <picture>
+                <source media="(max-width: 768px)" srcset="multimedia/nicholas-schultz-movil.png" width="150" height="227"/>
+                <source media="(max-width: 1024px)" srcset="multimedia/nicholas-schultz-tablet.png" width="225" height="341"/>
+                <img src="multimedia/nicholas-schultz.png" alt="Fotografía de Nicholas Schultz" width="300" height="455"/>
+            </picture>
+        </section>
+
+        <section>
+            <h3>Datos equipos</h3>
+            <ol>
+                <li>NSN Cycling Team</li>
+                <li>Israel - Premier Tech</li>
+                <li>Team BikeExchange</li>
+                <li>Mitchelton-Scott</li>
+                <li>Caja Rural - Seguros RGA</li>
+                <li>SEG Racing Academy</li>
+                <li>Etixx</li>
+            </ol>
+        </section>
+
+        <section>
+            <h3>Temporada 2025</h3>
+            <table>
+                <caption>Resultados de la temporada 2025</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" id="dato">Dato</th>
+                        <th scope="col" id="resultado">Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" id="wallonie" headers="dato">Grand Prix de Wallonie</th>
+                        <td headers="resultado wallonie">14.º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="arctic" headers="dato">Arctic Race, etapa 3</th>
+                        <td headers="resultado arctic">15.º</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="victorias-etapa" headers="dato">Victorias de etapa</th>
+                        <td headers="resultado victorias-etapa">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="metas-volantes" headers="dato">Metas volantes</th>
+                        <td headers="resultado metas-volantes">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="victorias-totales" headers="dato">Victorias totales</th>
+                        <td headers="resultado victorias-totales">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" id="podios" headers="dato">Podios</th>
+                        <td headers="resultado podios">22</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h3>Multimedia</h3>
+            <p>Equipo <a href="https://www.lavuelta.es/es/equipo/NSN/nsn-cycling-team">NSN Cycling Team</a> en la Vuelta Ciclista a España 2026.</p>
+            <video controls preload="metadata" poster="multimedia/poster-NSN.png" width="640" height="360">
+                <source src="multimedia/video-NSN.webm" type="video/webm" />
+                <source src="multimedia/video-NSN.mp4" type="video/mp4" />
+                <p>Tu navegador no soporta vídeo HTML5. <a href="multimedia/video-NSN.mp4">Descarga el vídeo</a>.</p>
+            </video>
+
+            <audio controls>
+                <source src="multimedia/audio1.mp3" type="audio/mpeg" />
+                <source src="multimedia/audio1.wav" type="audio/wav" />
+            </audio>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Hugo Gómez García</p>
+        <address>
+            <a href="mailto:UO306270@uniovi.es">UO306270@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+</html>
