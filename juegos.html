@@ -56,13 +56,14 @@
     </nav>
 
     <main>
-        <h2>Página de juegos</h2>
+        <h2>Juegos</h2>
 
         <h3>¿Conoces la etapa?</h3>
         <p>Esta sección introduce un juego de 10 preguntas sobre información de la etapa que puedes encontrar en la web</p>
         
         <form>
             <fieldset>
+                <legend>Vall d'Alba a Aramón Valdelinares</legend>
                 <label for="número-etapa">Introduce el número de la etapa</label>
                 <input id="número-etapa" type="number" name="numero-etapa" min="1" max="21" required/>
 
@@ -136,19 +137,19 @@
 
                 <fieldset>
                     <legend>Indica los hitos presentes en la etapa</legend>
-                    <input id="puerto-montaña" type="radio" name="hito" value="Puerto de montaña"/>
+                    <input id="puerto-montaña" type="checkbox" name="hito" value="Puerto de montaña"/>
                     <label for="puerto-montaña">Puerto de montaña</label>
 
-                    <input id="puerto-especial" type="radio" name="hito" value="Puerto de categoría especial"/>
+                    <input id="puerto-especial" type="checkbox" name="hito" value="Puerto de categoría especial"/>
                     <label for="puerto-especial">Puerto de categoría especial</label>
 
-                    <input id="sprint-intermedio" type="radio" name="hito" value="Sprint intermedio"/>
+                    <input id="sprint-intermedio" type="checkbox" name="hito" value="Sprint intermedio"/>
                     <label for="sprint-intermedio">Sprint intermedio</label>
 
-                    <input id="sprint-bonificado" type="radio" name="hito" value="Sprint bonificado"/>
+                    <input id="sprint-bonificado" type="checkbox" name="hito" value="Sprint bonificado"/>
                     <label for="sprint-bonificado">Sprint bonificado</label>
 
-                    <input id="sin" type="radio" name="hito" value="Sin hitos"/>
+                    <input id="sin" type="checkbox" name="hito" value="Sin hitos"/>
                     <label for="sin">Sin hitos</label>
                 </fieldset>
 

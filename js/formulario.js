@@ -22,7 +22,7 @@ class Formulario {
         const salida = form.querySelector('select[name="salida"]').value;
         const llegada = form.querySelector('select[name="llegada"]').value;
         const tipo = form.querySelector('input[name="tipo"]:checked');
-        const hito = form.querySelector('input[name="hito"]:checked');
+        const hitos = Array.from(form.querySelectorAll('input[name="hito"]:checked')).map(h => h.value).sort();
         const longitud = form.querySelector('input[name="longitud"]').value;
         const desnivel = form.querySelector('input[name="desnivel"]').value;
 
@@ -50,7 +50,7 @@ class Formulario {
             this.puntuacion++;
         }
 
-        if (hito && (hito.value === "Puerto de montaña" || hito.value === "Sprint intermedio")) {
+        if (hitos.join("|") === ["Puerto de montaña", "Sprint intermedio"].sort().join("|")) {
             this.puntuacion++;
         }
 
@@ -66,6 +66,7 @@ class Formulario {
     }
 
     calificar() {
+        document.querySelectorAll("form + p").forEach(anterior => anterior.remove());
         const parrafo = document.createElement("p");
         parrafo.textContent = this.usuario + " has obtenido " + this.puntuacion +
             " puntos, la dureza que has asignado a la etapa es " + this.dureza +

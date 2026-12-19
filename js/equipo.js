@@ -36,7 +36,7 @@ class Equipo {
 
     rellenarAtributos() {
         this.gerente = "Jonathan Mc Carty";
-        this.categoria = "UCI WorldTour";
+        this.categoria = "UCI WorldTeam";
         this.paginaWeb = "https://www.lavuelta.es/es/equipo/NSN/nsn-cycling-team";
     }
 

@@ -220,14 +220,15 @@ class CargadorKML {
         seccion.appendChild(contenedor);
         document.querySelector("main").appendChild(seccion);
 
-        const mapa = L.map(contenedor).setView(this.salida, 9);
+        const mapa = L.map(contenedor);
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 19,
             attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a>"
         }).addTo(mapa);
 
         L.marker(this.salida).addTo(mapa).bindPopup("Salida de la etapa");
-        L.polyline(this.puntos_kml, { color: "red", weight: 4 }).addTo(mapa);
+        const recorrido = L.polyline(this.puntos_kml, { color: "red", weight: 4 }).addTo(mapa);
+        mapa.fitBounds(recorrido.getBounds());
     }
 }
 

@@ -18,10 +18,8 @@
       o Contraste de 21:1 con color blanco (AAA) - combinación válida
       o Contraste de 17.12:1 con color secundario (AAA) - combinación válida
       o Contraste de 1.62:1 con color principal (NO CONTRASTA) - se descarta la combinación
-   Color resaltado: #FFFF00 (fondo de los resultados del buscador, elemento mark)
-      o Contraste de 19.56:1 con color negro (AAA) - combinación válida
-      o Contraste de 12.06:1 con color principal (AAA) - combinación válida
-      o Contraste de 1.07:1 con color blanco (NO CONTRASTA) - se descarta la combinación
+   Resaltado del buscador (elemento mark): color negro sobre color secundario
+      o Contraste de 17.12:1 con color negro (AAA) - combinación válida
    Herramienta de comprobación: https://webaim.org/resources/contrastchecker/
 */
 
@@ -31,7 +29,6 @@
     --color-secundario: #FFE5B4;
     --color-negro: #000000;
     --color-blanco: #FFFFFF;
-    --color-resaltado: #FFFF00;
 }
 
 /* Especificidad: 001 */
@@ -91,7 +88,7 @@ input[type="search"] {
 /* Especificidad: 001 */
 mark {
     color: var(--color-negro);
-    background-color: var(--color-resaltado);
+    background-color: var(--color-secundario);
 }
 
 /* Migas de navegación */

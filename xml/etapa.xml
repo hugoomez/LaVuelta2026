@@ -21,23 +21,23 @@
     </referencias>
 
     <galeriaFotos>
-        <foto1>Salida.jpg</foto1>
-        <foto2>Meta.jpg</foto2>
-        <foto3>Peloton.jpg</foto3>
-        <foto4>PuertoMontana.jpg</foto4>
-        <foto5>Podio.jpg</foto5>
+        <foto1>multimedia/Aficionados.jpg</foto1>
+        <foto2>multimedia/Rampa.jpg</foto2>
+        <foto3>multimedia/Escenario.jpg</foto3>
+        <foto4>multimedia/CasinoMontecarlo.jpg</foto4>
+        <foto5>multimedia/CorredorNSN.jpg</foto5>
     </galeriaFotos>
 
     <galeriaVideos>
-        <video1>Resumen.mp4</video1>
-        <video2>UltimoKilometro.mp4</video2>
-        <video3>Entrevista.mp4</video3>
+        <video1>multimedia/LlegadaEquipos.mp4</video1>
+        <video2>multimedia/EscenarioPresentacion.mp4</video2>
+        <video3>multimedia/CorredoresNSN.mp4</video3>
     </galeriaVideos>
 
     <galeriaSonidos>
-        <sonido1>RuedaDePrensa.mp3</sonido1>
-        <sonido2>Ambiente.mp3</sonido2>
-        <sonido3>Podcast.mp3</sonido3>
+        <sonido1>multimedia/AmbientePresentacion.mp3</sonido1>
+        <sonido2>multimedia/HistoriaEquipoParte1.mp3</sonido2>
+        <sonido3>multimedia/HistoriaEquipoParte2.mp3</sonido3>
     </galeriaSonidos>
 
     <coordenadasSalida>
