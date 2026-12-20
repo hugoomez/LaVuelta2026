@@ -40,7 +40,7 @@ search {
 }
 
 /* Iconos del buscador y del enlace Admin centrados verticalmente con el texto */
-/* Especificidad: 003, 003 */
+/* Especificidad: 003, 004 */
 search > label > img,
 div:has(search) > a > img {
     vertical-align: middle;
@@ -161,7 +161,16 @@ form > fieldset {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: 1em;
+}
+
+/* Cada pregunta (p con label y control): enunciado arriba y respuesta debajo */
+/* Especificidad: 003 */
+form > fieldset > p {
+    display: flex;
+    flex-direction: column;
     gap: 0.5em;
+    margin: 0;
 }
 
 /* Especificidad: 003 */

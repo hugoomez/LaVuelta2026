@@ -446,13 +446,13 @@ class GestorBaseDatos
         }
 
         $fecha = date("d/m/Y", strtotime($fila["fecha"]));
-        return $fila["salida"] . " > " . $fila["llegada"] . " - " . $fecha;
+        return $fila["salida"] . " > " . $fila["llegada"] . " – " . $fecha;
     }
 
     /* Clasificación individual de una etapa concreta */
     private function obtenerClasificacionEtapaIndividual(mysqli $conexion, int $etapa): array
     {
-        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapa.sql"));
+        $sentencia = $conexion->prepare($this->leerScriptSQL("consultarClasificacionEtapaIndividual.sql"));
         try {
             $sentencia->bind_param("i", $etapa);
             $sentencia->execute();

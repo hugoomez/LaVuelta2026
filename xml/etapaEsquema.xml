@@ -6,8 +6,8 @@
     <numero>7</numero>
     <longitud unidad="km">149.8</longitud>
     <fecha>2026-08-28</fecha>
-    <tiempoGanador>PT4H12M35S</tiempoGanador>
-    <velocidadMedia unidad="km/h">35.58</velocidadMedia>
+    <tiempoGanador>PT3H49M47S</tiempoGanador>
+    <velocidadMedia unidad="km/h">39.11</velocidadMedia>
     <desnivel unidad="m">3685</desnivel>
     <lugarSalida>Vall d'Alba</lugarSalida>
     <lugarLlegada>Aramón Valdelinares</lugarLlegada>
@@ -238,20 +238,20 @@
     </hitos>
 
     <clasificacionEtapa>
-        <primero>Corredor Uno</primero>
-        <segundo diferencia="PT24S">Corredor Dos</segundo>
-        <tercero diferencia="PT41S">Corredor Tres</tercero>
+        <primero>Andreas Leknessund</primero>
+        <segundo diferencia="PT34S">Tobias Johannessen</segundo>
+        <tercero diferencia="PT47S">Wout Van Aert</tercero>
     </clasificacionEtapa>
 
     <clasificacionGeneral>
-        <primero>Corredor Uno</primero>
-        <segundo diferencia="PT18S">Corredor Cuatro</segundo>
-        <tercero diferencia="PT52S">Corredor Dos</tercero>
+        <primero>Tadej Pogacar</primero>
+        <segundo diferencia="PT3M50S">Enric Mas</segundo>
+        <tercero diferencia="PT4M50S">Primoz Roglic</tercero>
     </clasificacionGeneral>
 
     <clasificacionEquipos>
-        <primeroEquipo>Equipo A</primeroEquipo>
-        <segundoEquipo diferencia="PT1M5S">Equipo B</segundoEquipo>
-        <terceroEquipo diferencia="PT2M30S">Equipo C</terceroEquipo>
+        <primeroEquipo>Decathlon CMA CGM Team</primeroEquipo>
+        <segundoEquipo diferencia="PT12M4S">UAE Team Emirates XRG</segundoEquipo>
+        <terceroEquipo diferencia="PT20M35S">Team Visma | Lease a Bike</terceroEquipo>
     </clasificacionEquipos>
 </etapa>
