@@ -11,7 +11,7 @@ class Ciclista {
     }
 
     getNombreCompleto() {
-        return this.nombre + " – " + this.apellidos;
+        return this.nombre + " - " + this.apellidos;
     }
 
     getDorsal() {
@@ -93,9 +93,10 @@ class Equipo {
 
     mostrarAlineacion() {
         const seccion = document.querySelector("main > section:last-of-type");
-        const alineacionOrdenada = [...this.alineacion].sort((a, b) => a.getDorsal() - b.getDorsal());
+        //ordenar
+        this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
 
-        alineacionOrdenada.forEach(ciclista => {
+        this.alineacion.forEach(ciclista => {
             const articulo = document.createElement("article");
 
             const nombre = document.createElement("h4");

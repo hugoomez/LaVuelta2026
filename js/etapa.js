@@ -4,7 +4,8 @@ class Etapa {
     constructor() {
         this.xml = null;
         this.entrada = document.querySelector("#archivoXML");
-        this.entrada.addEventListener("change", this.cargarArchivo.bind(this));
+        const self = this;
+        this.entrada.addEventListener("change", function (e) { self.cargarArchivo(e); });
     }
 
     cargarArchivo(event) {
@@ -51,13 +52,17 @@ class Etapa {
         const longitud = this.datos.find("longitud");
         const desnivel = this.datos.find("desnivel");
 
+        const salida = this.formatearCoordenadas(this.datos.find("coordenadasSalida"));
+        const meta = this.formatearCoordenadas(this.datos.find("coordenadasLlegada"));
+        const tiempo = this.formatearDuracion(this.datos.find("tiempoGanador").text());
+
         const seccion = $("<section></section>");
-        const lista = $("<ul></ul>")
-            .append($("<li></li>").text("Longitud: " + longitud.text() + " " + longitud.attr("unidad")))
-            .append($("<li></li>").text("Desnivel: " + desnivel.text() + " " + desnivel.attr("unidad")))
-            .append($("<li></li>").text("Coordenadas de la salida: " + this.formatearCoordenadas(this.datos.find("coordenadasSalida"))))
-            .append($("<li></li>").text("Coordenadas de la meta: " + this.formatearCoordenadas(this.datos.find("coordenadasLlegada"))))
-            .append($("<li></li>").text("Tiempo del ganador: " + this.formatearDuracion(this.datos.find("tiempoGanador").text())));
+        const lista = $("<ul></ul>");
+        lista.append("<li>Longitud: " + longitud.text() + " " + longitud.attr("unidad") + "</li>");
+        lista.append("<li>Desnivel: " + desnivel.text() + " " + desnivel.attr("unidad") + "</li>");
+        lista.append("<li>Coordenadas de la salida: " + salida + "</li>");
+        lista.append("<li>Coordenadas de la meta: " + meta + "</li>");
+        lista.append("<li>Tiempo del ganador: " + tiempo + "</li>");
 
         const referencias = $("<ul></ul>");
         this.datos.find("referencias").children().each((indice, referencia) => {
@@ -65,7 +70,7 @@ class Etapa {
             const enlace = $("<a></a>")
                 .attr("href", url)
                 .attr("target", "_blank")
-                .text(decodeURIComponent(url));
+                .text(url);
             referencias.append($("<li></li>").append(enlace));
         });
 
@@ -77,24 +82,44 @@ class Etapa {
     }
 
     generarClasificaciones() {
-        const clasificaciones = [
-            { titulo: "Clasificación de la etapa", elemento: "clasificacionEtapa" },
-            { titulo: "Clasificación general", elemento: "clasificacionGeneral" },
-            { titulo: "Clasificación general por equipos", elemento: "clasificacionEquipos" }
-        ];
-
         const seccion = $("<section></section>");
         seccion.append($("<h3></h3>").text("Clasificaciones"));
 
-        clasificaciones.forEach(clasificacion => {
-            const lista = $("<ol></ol>");
-            this.datos.find(clasificacion.elemento).children().each((indice, puesto) => {
-                const diferencia = $(puesto).attr("diferencia");
-                const texto = $(puesto).text() + (diferencia ? " (+" + this.formatearDuracion(diferencia) + ")" : "");
-                lista.append($("<li></li>").text(texto));
-            });
-            seccion.append($("<h4></h4>").text(clasificacion.titulo)).append(lista);
+        const listaEtapa = $("<ol></ol>");
+        this.datos.find("clasificacionEtapa").children().each((indice, puesto) => {
+            const diferencia = $(puesto).attr("diferencia");
+            let texto = $(puesto).text();
+            if (diferencia) {
+                texto = texto + " (+" + this.formatearDuracion(diferencia) + ")";
+            }
+            listaEtapa.append($("<li></li>").text(texto));
         });
+        seccion.append($("<h4></h4>").text("Clasificación de la etapa"));
+        seccion.append(listaEtapa);
+
+        const listaGeneral = $("<ol></ol>");
+        this.datos.find("clasificacionGeneral").children().each((indice, puesto) => {
+            const diferencia = $(puesto).attr("diferencia");
+            let texto = $(puesto).text();
+            if (diferencia) {
+                texto = texto + " (+" + this.formatearDuracion(diferencia) + ")";
+            }
+            listaGeneral.append($("<li></li>").text(texto));
+        });
+        seccion.append($("<h4></h4>").text("Clasificación general"));
+        seccion.append(listaGeneral);
+
+        const listaEquipos = $("<ol></ol>");
+        this.datos.find("clasificacionEquipos").children().each((indice, puesto) => {
+            const diferencia = $(puesto).attr("diferencia");
+            let texto = $(puesto).text();
+            if (diferencia) {
+                texto = texto + " (+" + this.formatearDuracion(diferencia) + ")";
+            }
+            listaEquipos.append($("<li></li>").text(texto));
+        });
+        seccion.append($("<h4></h4>").text("Clasificación general por equipos"));
+        seccion.append(listaEquipos);
 
         $("main").append(seccion);
     }
@@ -105,20 +130,19 @@ class Etapa {
 
         this.datos.find("galeriaFotos").children().each((indice, foto) => {
             const ruta = $(foto).text();
-            seccion.append($("<img>")
+            seccion.append($("<img />")
                 .attr("src", ruta)
                 .attr("alt", "Fotografía de la etapa: " + this.nombreArchivo(ruta)));
         });
 
         this.datos.find("galeriaVideos").children().each((indice, video) => {
             const ruta = $(video).text();
-            const enlace = $("<a></a>").attr("href", ruta).text("Descarga el vídeo");
             seccion.append($("<video></video>")
                 .attr("controls", "controls")
                 .attr("preload", "metadata")
                 .attr("title", "Vídeo de la etapa: " + this.nombreArchivo(ruta))
-                .append($("<source>").attr("src", ruta).attr("type", "video/" + this.extensionArchivo(ruta)))
-                .append($("<p></p>").text("Tu navegador no soporta vídeo HTML5. ").append(enlace)));
+                .append($("<source />").attr("src", ruta).attr("type", "video/mp4"))
+                .append("Tu navegador no soporta vídeo"));
         });
 
         this.datos.find("galeriaSonidos").children().each((indice, sonido) => {
@@ -126,7 +150,7 @@ class Etapa {
             seccion.append($("<audio></audio>")
                 .attr("controls", "controls")
                 .attr("title", "Audio de la etapa: " + this.nombreArchivo(ruta))
-                .append($("<source>").attr("src", ruta).attr("type", "audio/mpeg")));
+                .append($("<source />").attr("src", ruta).attr("type", "audio/mpeg")));
         });
 
         $("main").append(seccion);
@@ -134,11 +158,11 @@ class Etapa {
 
     generarAltimetria() {
         const seccion = $("<section></section>");
-        const imagen = $("<img>")
+        const imagen = $("<img />")
             .attr("src", "xml/altimetria.svg")
             .attr("alt", "Gráfico de la altimetría de la etapa")
             .attr("width", "640")
-            .attr("height", "320");
+            .attr("height", "384");
 
         seccion.append($("<h3></h3>").text("Altimetría")).append(imagen);
         $("main").append(seccion);
@@ -155,22 +179,18 @@ class Etapa {
             ", altitud " + coordenadas.find("altitud").text() + " m";
     }
 
+    // formatear la duracion
     formatearDuracion(duracion) {
-        const partes = duracion.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-        const unidades = [" h", " min", " s"];
-        return unidades
-            .map((unidad, indice) => partes[indice + 1] ? partes[indice + 1] + unidad : "")
-            .filter(texto => texto !== "")
-            .join(" ");
+        return duracion.replace("PT", "")
+            .replace("H", " h ")
+            .replace("M", " min ")
+            .replace("S", " s")
+            .trim();
     }
 
     nombreArchivo(ruta) {
-        return ruta.split("/").pop().split(".")[0]
-            .replace(/([a-z])([A-Z0-9])/g, "$1 $2");
-    }
-
-    extensionArchivo(ruta) {
-        return ruta.split(".").pop().toLowerCase();
+        const archivo = ruta.split("/").pop();
+        return archivo.split(".")[0];
     }
 }
 
@@ -198,16 +218,17 @@ class CargadorKML {
 
     procesarArchivoKML() {
         const kml = new DOMParser().parseFromString(this.xml, "application/xml");
-        const aPunto = coordenada => {
-            const [longitud, latitud] = coordenada.split(",").map(Number);
-            return [latitud, longitud];
-        };
-
         const recorrido = kml.querySelector("LineString > coordinates").textContent.trim();
-        this.puntos_kml = recorrido.split(/\s+/).map(aPunto);
+        const coordenadas = recorrido.split(/\s+/);
+        for (let i = 0; i < coordenadas.length; i++) {
+            const partes = coordenadas[i].split(",");
+            const lat = parseFloat(partes[1]);  // en kml va al reves
+            const lon = parseFloat(partes[0]);
+            this.puntos_kml.push([lat, lon]);
+        }
 
-        const salida = kml.querySelector("Placemark > Point > coordinates").textContent.trim();
-        this.salida = aPunto(salida);
+        const salida = kml.querySelector("Placemark > Point > coordinates").textContent.trim().split(",");
+        this.salida = [parseFloat(salida[1]), parseFloat(salida[0])];
     }
 
     insertarCapaKML() {
@@ -227,8 +248,8 @@ class CargadorKML {
         }).addTo(mapa);
 
         L.marker(this.salida).addTo(mapa).bindPopup("Salida de la etapa");
-        const recorrido = L.polyline(this.puntos_kml, { color: "red", weight: 4 }).addTo(mapa);
-        mapa.fitBounds(recorrido.getBounds());
+        L.polyline(this.puntos_kml, { color: "red", weight: 4 }).addTo(mapa);
+        mapa.setView(this.salida, 9);
     }
 }
 

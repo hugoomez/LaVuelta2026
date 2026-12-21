@@ -9,14 +9,9 @@ class Noticias {
 
     buscar() {
         const apikey = "rp7wTuZqP6BO6buNfmgRabOj83q7fExRP3EUZIgN";
-        const parametros = new URLSearchParams({
-            api_token: apikey,
-            search: this.busqueda,
-            language: "es,en",
-            sort: "published_at"
-        });
+        const url = this.url + "?api_token=" + apikey + "&search=" + encodeURIComponent(this.busqueda) + "&language=es";
 
-        return fetch(this.url + "?" + parametros.toString())
+        return fetch(url)
             .then(respuesta => {
                 if (!respuesta.ok) throw new Error("No se han podido obtener las noticias (" + respuesta.status + ")");
                 return respuesta.json();
@@ -27,7 +22,7 @@ class Noticias {
         json.data.forEach(noticia => {
             this.noticias.push({
                 titular: noticia.title,
-                entradilla: noticia.description !== "" ? noticia.description : noticia.snippet,
+                entradilla: noticia.description,
                 enlace: noticia.url,
                 fuente: noticia.source
             });
@@ -54,7 +49,7 @@ class Noticias {
     }
 }
 
-const noticias = new Noticias("\"Vuelta a España\" | \"NSN Cycling\"");
+const noticias = new Noticias("(Vuelta España) | (NSN Cycling)");
 noticias.buscar()
     .then(json => {
         noticias.procesarInformacion(json);

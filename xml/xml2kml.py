@@ -157,11 +157,7 @@ class Xml2Kml(object):
     @version 1.0 25/Septiembre/2026
     @author: UO306270. Universidad de Oviedo
     """
-    # Tipo de hito: (nombre, color). Los colores KML tienen el formato aabbggrr
-    HITOS = {'puertoMontana'    : ('Puerto de montaña', 'ff00ff00'),  # verde
-             'sprintIntermedio' : ('Sprint intermedio', 'ffff0000'),  # azul
-             'sprintBonificado' : ('Sprint bonificado', 'ffff0000'),  # azul
-             'puntoAnonimo'     : ('Punto'            , 'ff00ffff')}  # amarillo
+    TIPOS = ['puertoMontana', 'sprintIntermedio', 'sprintBonificado', 'puntoAnonimo']
 
     def __init__(self,nombreArchivoXML,nombreArchivoKML):
         """
@@ -186,11 +182,15 @@ class Xml2Kml(object):
         return descripcion
 
     def getNombreHito(self,tipo,hito,numero):
-        """
-        Devuelve el nombre del hito. Los puntos anónimos se numeran
-        salvo que tengan el atributo nombre
-        """
-        nombre = self.HITOS[tipo][0]
+        """Devuelve el nombre del hito"""
+        if tipo == 'puertoMontana':
+            nombre = 'Puerto de montaña'
+        elif tipo == 'sprintIntermedio':
+            nombre = 'Sprint intermedio'
+        elif tipo == 'sprintBonificado':
+            nombre = 'Sprint bonificado'
+        else:
+            nombre = 'Punto'
         if tipo == 'puntoAnonimo':
             nombre = nombre + ' ' + str(numero)
         if hito.get('nombre') != None:
@@ -207,7 +207,7 @@ class Xml2Kml(object):
 
         """Hitos de todos los tipos ordenados por distancia a la salida"""
         hitos = []
-        for tipo in self.HITOS:
+        for tipo in self.TIPOS:
             for hito in etapa.getHitos(tipo):
                 hitos.append((etapa.getDistancia(hito), tipo, hito))
         hitos.sort(key=self.getOrdenHito)
@@ -225,10 +225,16 @@ class Xml2Kml(object):
             if tipo == 'puntoAnonimo':
                 numeroAnonimo = numeroAnonimo + 1
             punto = etapa.getPunto(hito)
+            if tipo == 'puertoMontana':
+                color = 'ff00ff00'
+            elif tipo == 'sprintIntermedio' or tipo == 'sprintBonificado':
+                color = 'ffff0000'
+            else:
+                color = 'ff00ffff'
             nuevoKML.addPlacemark(self.getNombreHito(tipo, hito, numeroAnonimo),
                                   self.getDescripcion(etapa, tipo, hito),
                                   punto[0], punto[1], punto[2],
-                                  'clampToGround', self.HITOS[tipo][1])
+                                  'clampToGround', color)
             coordenadasRuta = coordenadasRuta + '\n' + punto[0] + ',' + punto[1] + ',' + punto[2]
 
         """Punto de llegada"""
@@ -269,8 +275,6 @@ class Xml2Kml(object):
             print('No se encuentra el archivo ', nombreXML)
         except ET.ParseError:
             print("Error procesando el archivo XML = ", nombreXML)
-        except AttributeError:
-            print("Faltan elementos en el archivo XML = ", nombreXML)
 
 if __name__ == "__main__":
     Xml2Kml.main()

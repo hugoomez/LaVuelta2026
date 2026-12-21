@@ -11,7 +11,7 @@ class Ciudad {
 
     rellenarAtributos() {
         this.poblacion = 3000;
-        this.coordenadas = { latitud: 40.2167, longitud: -0.1 };
+        this.coordenadas = { latitud: 40.1326, longitud: -0.0109 };
     }
 
     getCiudad() {
@@ -61,41 +61,38 @@ class Ciudad {
         const datos = $(xml);
         const formatoHora = { hour: "2-digit", minute: "2-digit" };
 
-        this.meteorologia = {
-            temperatura: datos.find("temperature").attr("value"),
-            sensacionTermica: datos.find("feels_like").attr("value"),
-            humedad: datos.find("humidity").attr("value"),
-            presion: datos.find("pressure").attr("value"),
-            velocidadViento: datos.find("wind > speed").attr("value"),
-            direccionViento: datos.find("wind > direction").attr("code"),
-            gradosViento: datos.find("wind > direction").attr("value"),
-            salidaSol: new Date(datos.find("city > sun").attr("rise") + "Z").toLocaleTimeString("es-ES", formatoHora),
-            puestaSol: new Date(datos.find("city > sun").attr("set") + "Z").toLocaleTimeString("es-ES", formatoHora),
-            icono: datos.find("weather").attr("icon"),
-            descripcion: datos.find("weather").attr("value")
-        };
-    }
+        const temperatura = datos.find("temperature").attr("value");
+        const sensacionTermica = datos.find("feels_like").attr("value");
+        const humedad = datos.find("humidity").attr("value");
+        const presion = datos.find("pressure").attr("value");
+        const velocidadViento = datos.find("wind > speed").attr("value");
+        const gradosViento = datos.find("wind > direction").attr("value");
+        const codigoViento = datos.find("wind > direction").attr("code");
+        // con viento en calma OpenWeatherMap no da dirección
+        const direccionViento = gradosViento ? gradosViento + "° (" + codigoViento + ")" : "sin datos";
+        const salidaSol = new Date(datos.find("city > sun").attr("rise") + "Z").toLocaleTimeString("es-ES", formatoHora);
+        const puestaSol = new Date(datos.find("city > sun").attr("set") + "Z").toLocaleTimeString("es-ES", formatoHora);
+        const codigoIcono = datos.find("weather").attr("icon");
+        const descripcion = datos.find("weather").attr("value");
 
-    mostrarMeteorologia() {
         const fecha = new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" });
-        const tiempo = this.meteorologia;
 
         const seccion = $("<section></section>");
         const encabezado = $("<h3></h3>").text("El tiempo meteorológico hoy (" + fecha + ")");
-        const icono = $("<img>")
-            .attr("src", "https://openweathermap.org/img/wn/" + tiempo.icono + "@2x.png")
-            .attr("alt", "Icono del tiempo: " + tiempo.descripcion)
+        const icono = $("<img />")
+            .attr("src", "https://openweathermap.org/img/wn/" + codigoIcono + "@2x.png")
+            .attr("alt", "Icono del tiempo: " + descripcion)
             .attr("width", "100")
             .attr("height", "100");
         const lista = $("<ul></ul>")
-            .append($("<li></li>").text("Temperatura: " + tiempo.temperatura + " °C"))
-            .append($("<li></li>").text("Sensación térmica: " + tiempo.sensacionTermica + " °C"))
-            .append($("<li></li>").text("Humedad: " + tiempo.humedad + " %"))
-            .append($("<li></li>").text("Presión atmosférica: " + tiempo.presion + " hPa"))
-            .append($("<li></li>").text("Velocidad del viento: " + tiempo.velocidadViento + " m/s"))
-            .append($("<li></li>").text("Dirección del viento: " + tiempo.direccionViento + " (" + tiempo.gradosViento + "°)"))
-            .append($("<li></li>").text("Salida del sol: " + tiempo.salidaSol))
-            .append($("<li></li>").text("Puesta del sol: " + tiempo.puestaSol));
+            .append($("<li></li>").text("Temperatura: " + temperatura + " °C"))
+            .append($("<li></li>").text("Sensación térmica: " + sensacionTermica + " °C"))
+            .append($("<li></li>").text("Humedad: " + humedad + " %"))
+            .append($("<li></li>").text("Presión atmosférica: " + presion + " hPa"))
+            .append($("<li></li>").text("Viento: " + velocidadViento + " m/s"))
+            .append($("<li></li>").text("Dirección del viento: " + direccionViento))
+            .append($("<li></li>").text("Salida del sol: " + salidaSol))
+            .append($("<li></li>").text("Puesta del sol: " + puestaSol));
 
         seccion.append(encabezado).append(icono).append(lista);
         $("main").append(seccion);
@@ -117,5 +114,4 @@ ciudad.escribeCoordenadas();
 
 ciudad.getMeteorologia().done((xml) => {
     ciudad.procesarXML(xml);
-    ciudad.mostrarMeteorologia();
 });

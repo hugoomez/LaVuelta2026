@@ -1,5 +1,3 @@
-"use strict";
-
 class Menu {
     constructor() {
         this.boton = document.querySelector("header > button");
@@ -8,10 +6,14 @@ class Menu {
     }
 
     desplegar() {
-        const nav = document.querySelector("nav");
-        const abierto = nav.classList.toggle("abierto");
-        this.boton.textContent = abierto ? "x" : "☰";
-        this.boton.setAttribute("aria-expanded", String(abierto));
+        this.menu.classList.toggle("abierto");
+        if (this.menu.classList.contains("abierto")) {
+            this.boton.textContent = "x";
+            this.boton.setAttribute("aria-expanded", "true");
+        } else {
+            this.boton.textContent = "☰";
+            this.boton.setAttribute("aria-expanded", "false");
+        }
     }
 }
 

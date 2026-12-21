@@ -1,5 +1,3 @@
-"use strict";
-
 class Formulario {
     constructor() {
         this.puntuacion = 0;
@@ -22,7 +20,7 @@ class Formulario {
         const salida = form.querySelector('select[name="salida"]').value;
         const llegada = form.querySelector('select[name="llegada"]').value;
         const tipo = form.querySelector('input[name="tipo"]:checked');
-        const hitos = Array.from(form.querySelectorAll('input[name="hito"]:checked')).map(h => h.value).sort();
+        const hitos = form.querySelectorAll('input[name="hito"]:checked');
         const longitud = form.querySelector('input[name="longitud"]').value;
         const desnivel = form.querySelector('input[name="desnivel"]').value;
 
@@ -50,7 +48,10 @@ class Formulario {
             this.puntuacion++;
         }
 
-        if (hitos.join("|") === ["Puerto de montaña", "Sprint intermedio"].sort().join("|")) {
+        // hitos
+        if (hitos.length === 2 &&
+            form.querySelector('input[name="hito"][value="Puerto de montaña"]').checked &&
+            form.querySelector('input[name="hito"][value="Sprint intermedio"]').checked) {
             this.puntuacion++;
         }
 
@@ -66,7 +67,8 @@ class Formulario {
     }
 
     calificar() {
-        document.querySelectorAll("form + p").forEach(anterior => anterior.remove());
+        const anterior = document.querySelector("form + p");
+        if (anterior != null) anterior.remove();
         const parrafo = document.createElement("p");
         parrafo.textContent = this.usuario + " has obtenido " + this.puntuacion +
             " puntos, la dureza que has asignado a la etapa es " + this.dureza +

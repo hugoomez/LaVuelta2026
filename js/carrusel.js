@@ -22,7 +22,7 @@ class Carrusel {
         $.each(json.items, (indice, foto) => {
             if (indice > this.maximo) return false;
             this.fotografias.push({
-                url: foto.media.m.replace("_m.", "_z."),
+                url: foto.media.m.replace("_m.", "_z."), // tamaño z: 640 px en el lado mayor
                 titulo: foto.title !== "" ? foto.title : "Fotografía de " + this.busqueda
             });
         });
@@ -32,7 +32,7 @@ class Carrusel {
     mostrarFotografias() {
         const articulo = $("<article></article>");
         const encabezado = $("<h2></h2>").text("Instantáneas de LaVuelta");
-        const imagen = $("<img>")
+        const imagen = $("<img />")
             .attr("src", this.fotografias[this.actual].url)
             .attr("alt", this.fotografias[this.actual].titulo);
 

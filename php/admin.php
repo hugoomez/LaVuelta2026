@@ -51,7 +51,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
     <div>
         <search aria-label="Buscador">
             <label for="busqueda"><img src="../multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
-            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
         </search>
         <a href="admin.php" aria-current="page" title="Zona privada de administración"><img src="../multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
     </div>

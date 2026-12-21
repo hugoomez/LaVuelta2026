@@ -3,18 +3,18 @@
 <html lang="es">
 <head>
     <!-- Datos que describen el documento -->
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>LaVuelta2026: Juegos</title>
 
-    <meta name="author" content="Hugo Gómez García">
-    <meta name="description" content="Documento juegos.html del proyecto LaVuelta2026">
+    <meta name="author" content="Hugo Gómez García" />
+    <meta name="description" content="Documento juegos.html del proyecto LaVuelta2026" />
    
-    <meta name ="viewport" content ="width=device-width, initial-scale=1.0">
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
     <!--Enlace a las hojas de estilo-->
-    <link rel="stylesheet" type="text/css" href="estilo/estilo.css">
-    <link rel="stylesheet" type="text/css" href="estilo/layout.css">
-    <link rel="icon" href="multimedia/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+    <link rel="icon" href="multimedia/favicon.ico" />
 
     <script src="js/formulario.js" defer></script>
     <script src="js/menu.js" defer></script>
@@ -41,10 +41,10 @@
     <!-- Herramientas -->
     <div>
         <search aria-label="Buscador">
-            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16"></label>
-            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
         </search>
-        <a href="php/admin.php" title="Zona privada de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16"> Admin</a>
+        <a href="php/admin.php" title="Zona privada de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
     </div>
 
     <nav aria-label="migas">
@@ -66,12 +66,12 @@
                 <legend>Vall d'Alba a Aramón Valdelinares</legend>
                 <p>
                     <label for="número-etapa">Introduce el número de la etapa</label>
-                    <input id="número-etapa" type="number" name="numero-etapa" min="1" max="21" required>
+                    <input id="número-etapa" type="number" name="numero-etapa" min="1" max="21" required />
                 </p>
 
                 <p>
                     <label for="fecha-etapa">Introduce la fecha de la etapa</label>
-                    <input id="fecha-etapa" type="date" name="fecha" min="2026-08-22" max="2026-09-13">
+                    <input id="fecha-etapa" type="date" name="fecha" min="2026-08-22" max="2026-09-13" />
                 </p>
 
                 <p>
@@ -132,23 +132,23 @@
                 <fieldset>
                     <legend>Selecciona el tipo de la etapa</legend>
                     <p>
-                        <input id="llana" type="radio" name="tipo" value="llana" required>
+                        <input id="llana" type="radio" name="tipo" value="llana" required />
                         <label for="llana">Llana</label>
                     </p>
                     <p>
-                        <input id="media-montana" type="radio" name="tipo" value="media-montana">
+                        <input id="media-montana" type="radio" name="tipo" value="media-montana" />
                         <label for="media-montana">Media montaña</label>
                     </p>
                     <p>
-                        <input id="montana" type="radio" name="tipo" value="montana">
+                        <input id="montana" type="radio" name="tipo" value="montana" />
                         <label for="montana">Montaña</label>
                     </p>
                     <p>
-                        <input id="crono-individual" type="radio" name="tipo" value="contrarreloj-individual">
+                        <input id="crono-individual" type="radio" name="tipo" value="contrarreloj-individual" />
                         <label for="crono-individual">Contrarreloj individual</label>
                     </p>
                     <p>
-                        <input id="crono-equipos" type="radio" name="tipo" value="contrarreloj-equipos">
+                        <input id="crono-equipos" type="radio" name="tipo" value="contrarreloj-equipos" />
                         <label for="crono-equipos">Contrarreloj por equipos</label>
                     </p>
                 </fieldset>
@@ -156,44 +156,44 @@
                 <fieldset>
                     <legend>Indica los hitos presentes en la etapa</legend>
                     <p>
-                        <input id="puerto-montaña" type="checkbox" name="hito" value="Puerto de montaña">
+                        <input id="puerto-montaña" type="checkbox" name="hito" value="Puerto de montaña" />
                         <label for="puerto-montaña">Puerto de montaña</label>
                     </p>
 
                     <p>
-                        <input id="puerto-especial" type="checkbox" name="hito" value="Puerto de categoría especial">
+                        <input id="puerto-especial" type="checkbox" name="hito" value="Puerto de categoría especial" />
                         <label for="puerto-especial">Puerto de categoría especial</label>
                     </p>
 
                     <p>
-                        <input id="sprint-intermedio" type="checkbox" name="hito" value="Sprint intermedio">
+                        <input id="sprint-intermedio" type="checkbox" name="hito" value="Sprint intermedio" />
                         <label for="sprint-intermedio">Sprint intermedio</label>
                     </p>
 
                     <p>
-                        <input id="sprint-bonificado" type="checkbox" name="hito" value="Sprint bonificado">
+                        <input id="sprint-bonificado" type="checkbox" name="hito" value="Sprint bonificado" />
                         <label for="sprint-bonificado">Sprint bonificado</label>
                     </p>
 
                     <p>
-                        <input id="sin" type="checkbox" name="hito" value="Sin hitos">
+                        <input id="sin" type="checkbox" name="hito" value="Sin hitos" />
                         <label for="sin">Sin hitos</label>
                     </p>
                 </fieldset>
 
                 <p>
                     <label for="esfuerzo-etapa">Introduce el nivel de esfuerzo de la etapa</label>
-                    <input id="esfuerzo-etapa" type="range" name="dureza" min="1" max="10">
+                    <input id="esfuerzo-etapa" type="range" name="dureza" min="1" max="10" />
                 </p>
 
                 <p>
                     <label for="longitud-etapa">Introduce la longitud de la etapa expresada en kilómetros</label>
-                    <input id="longitud-etapa" type="number" name="longitud" min="1" max="215" step="0.1">
+                    <input id="longitud-etapa" type="number" name="longitud" min="1" max="215" step="0.1" />
                 </p>
 
                 <p>
                     <label for="desnivel-etapa">Introduce el desnivel acumulado de la etapa expresada en metros</label>
-                    <input id="desnivel-etapa" type="number" name="desnivel" min="1" max="5000">
+                    <input id="desnivel-etapa" type="number" name="desnivel" min="1" max="5000" />
                 </p>
 
                 <p>
@@ -203,7 +203,7 @@
 
                 <p>
                     <label for="nombre-formulario">Introduce tu nombre</label>
-                    <input id="nombre-formulario" type="text" name="usuario" maxlength="1000">
+                    <input id="nombre-formulario" type="text" name="usuario" maxlength="1000" />
                 </p>
                 <button type="submit">Enviar respuestas</button>
             </fieldset>

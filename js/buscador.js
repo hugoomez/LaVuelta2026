@@ -1,5 +1,3 @@
-"use strict";
-
 class Buscador {
     constructor() {
         this.lupa = document.querySelector("search > label > img");
@@ -21,15 +19,17 @@ class Buscador {
 
         if (texto_buscar !== "") {
             const expresion = new RegExp(texto_buscar, "gi");
-            const nodos = document.createTreeWalker(document.querySelector("body"), NodeFilter.SHOW_TEXT);
-            let nodo = nodos.nextNode();
+            const recorrido = document.createTreeWalker(document.querySelector("body"), NodeFilter.SHOW_TEXT);
 
-            while (nodo) {
+            let nodo = recorrido.nextNode();
+            while (nodo !== null) {
+                // con el flag g, test() guarda la posición; se reinicia para cada nodo
                 expresion.lastIndex = 0;
-                if (expresion.test(nodo.textContent)) {
+                const padre = nodo.parentNode.nodeName;
+                if (padre !== "SCRIPT" && padre !== "STYLE" && expresion.test(nodo.textContent)) {
                     resultados.push(nodo);
                 }
-                nodo = nodos.nextNode();
+                nodo = recorrido.nextNode();
             }
 
             resultados.forEach(node => {

@@ -1,7 +1,6 @@
 /* Hoja de estilos layout.css del proyecto LaVuelta2026 */
 /* Autor: Hugo Gómez García - UO306270 */
 
-/* Posicionamiento general del proyecto (Grid Layout con áreas) */
 /* Especificidad: 001 */
 body {
     margin: 0;
@@ -22,7 +21,6 @@ body > header {
     grid-area: cabecera;
 }
 
-/* Herramientas (Flexbox): buscador y enlace Admin en una fila, alineados a la derecha */
 /* Especificidad: 002 */
 div:has(search) {
     grid-area: herramientas;
@@ -39,14 +37,12 @@ search {
     padding: 0.3em 0.5em;
 }
 
-/* Iconos del buscador y del enlace Admin centrados verticalmente con el texto */
 /* Especificidad: 003, 004 */
 search > label > img,
 div:has(search) > a > img {
     vertical-align: middle;
 }
 
-/* Migas de navegación: único nav hijo directo de body (el menú está dentro de header) */
 /* Especificidad: 002 */
 body > nav {
     grid-area: migas;
@@ -63,7 +59,6 @@ body > footer {
     grid-area: pie;
 }
 
-/* Cabecera (Flexbox): título en un extremo y menú de navegación en el opuesto */
 /* Especificidad: 001 */
 header {
     display: flex;
@@ -85,7 +80,6 @@ header > nav {
     gap: 1em;
 }
 
-/* Pie (Flexbox): información en una columna centrada */
 /* Especificidad: 001 */
 footer {
     display: flex;
@@ -101,7 +95,6 @@ footer > p {
     margin: 0;
 }
 
-/* Datos personales del ciclista (Flexbox): título arriba, fotografía a la izquierda y datos a la derecha */
 /* Especificidad: 002 */
 section:has(picture) {
     display: flex;
@@ -126,7 +119,6 @@ section:has(picture) > ul {
     list-style: none;
 }
 
-/* Multimedia (Flexbox): título, texto, vídeo y audio en una columna */
 /* Especificidad: 002 */
 section:has(video) {
     display: flex;
@@ -134,7 +126,6 @@ section:has(video) {
     align-items: flex-start;
 }
 
-/* Alineación de corredores (Grid Layout): cuadrícula de 4 columnas */
 /* Especificidad: 003 */
 section:has(article + article) {
     display: grid;
@@ -149,7 +140,6 @@ section:has(article + article) > h3 {
     grid-column: 1 / -1;
 }
 
-/* Formulario de juegos (Flexbox): cada pregunta en una fila y su respuesta debajo */
 /* Especificidad: 001 */
 form {
     width: fit-content;
@@ -164,7 +154,6 @@ form > fieldset {
     gap: 1em;
 }
 
-/* Cada pregunta (p con label y control): enunciado arriba y respuesta debajo */
 /* Especificidad: 003 */
 form > fieldset > p {
     display: flex;
@@ -183,7 +172,6 @@ form > fieldset > button {
     align-self: center;
 }
 
-/* Mapa dinámico de la etapa: el contenedor div necesita una altura explícita para que se muestre el mapa */
 /* Especificidad: 003 */
 main > section > div {
     width: 40em;
@@ -191,7 +179,6 @@ main > section > div {
     height: 30em;
 }
 
-/* Adaptabilidad: tabletas */
 @media (max-width: 1024px) {
     /* Especificidad: 001, 002 */
     header,
@@ -231,25 +218,22 @@ main > section > div {
     }
 }
 
-/* Adaptabilidad: móviles */
 @media (max-width: 768px) {
     /* Especificidad: 002 */
     header > button {
         display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        margin-bottom: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em de la media query de tabletas */
+        margin-bottom: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
     }
 
     /* Especificidad: 002 */
     header > nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
-        flex-direction: column;
     }
 
     /* Especificidad: 011 */
     nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original column de header > nav */
-        gap: 1.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+        gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1.5em */
     }
 
     /* Especificidad: 003 */
@@ -270,7 +254,6 @@ main > section > div {
         height: auto;
     }
 
-    /* Imágenes de la etapa (multimedia y altimetría) */
     /* Especificidad: 003 */
     main > section > img {
         width: 100%;
