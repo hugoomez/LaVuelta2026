@@ -39,6 +39,10 @@ class Kml(object):
         estilo = ET.SubElement(pm, 'Style')
         icono = ET.SubElement(estilo, 'IconStyle')
         ET.SubElement (icono, 'color').text = color
+        # Chincheta blanca: el color se multiplica por el del icono, y sobre la
+        # amarilla por defecto el azul de los sprints se veía negro
+        imagen = ET.SubElement(icono, 'Icon')
+        ET.SubElement (imagen, 'href').text = 'http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png'
 
     def addLineString(self,nombre,extrude,tesela, listaCoordenadas, modoAltitud, color, ancho):
         """
