@@ -182,6 +182,11 @@ main > section > div {
     height: 30em;
 }
 
+/* Especificidad: 002 */
+main a {
+    overflow-wrap: break-word;
+}
+
 @media (max-width: 1024px) {
     /* Especificidad: 001, 002 */
     header,
