@@ -40,7 +40,7 @@ $contenidoMain = $controlador->obtenerContenidoMain();
             <a href="ciclista.html" title="Página de ciclista">Ciclista</a>
             <a href="equipo.html" title="Página de equipo">Equipo</a>
             <a href="etapa.html" title="Página de etapa">Etapa</a>
-            <a href="meteorologia.html" title="Página de meteorologia">Meteorología</a>
+            <a href="meteorologia.html" title="Página de meteorología">Meteorología</a>
             <a href="clasificaciones.php" aria-current="page" title="Página de clasificaciones">Clasificaciones</a>
             <a href="juegos.html" title="Página de juegos">Juegos</a>
             <a href="ayuda.html" title="Página de ayuda">Ayuda</a>

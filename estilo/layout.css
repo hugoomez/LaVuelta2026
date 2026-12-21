@@ -34,7 +34,6 @@ div:has(search) {
 /* Especificidad: 001 */
 search {
     border: 0.1em solid;
-    padding: 0.3em 0.5em;
 }
 
 /* Especificidad: 003, 004 */
@@ -225,18 +224,7 @@ main > section > div {
 @media (max-width: 768px) {
     /* Especificidad: 002 */
     header > button {
-        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original block de la media query de tabletas */
         margin-bottom: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
-    }
-
-    /* Especificidad: 002 */
-    header > nav {
-        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none de la media query de tabletas */
-    }
-
-    /* Especificidad: 011 */
-    nav.abierto {
-        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original flex de la media query de tabletas */
     }
 
     /* Especificidad: 003 */
