@@ -45,6 +45,17 @@ class Noticias {
             seccion.append(articulo);
         });
 
+        if (this.noticias.length === 0) {
+            seccion.append($("<p></p>").text("No hay noticias disponibles en este momento."));
+        }
+
+        $("main").append(seccion);
+    }
+
+    mostrarError() {
+        const seccion = $("<section></section>");
+        seccion.append($("<h3></h3>").text("Noticias"));
+        seccion.append($("<p></p>").text("No se han podido cargar las noticias. Inténtalo de nuevo más tarde."));
         $("main").append(seccion);
     }
 }
@@ -55,4 +66,4 @@ noticias.buscar()
         noticias.procesarInformacion(json);
         noticias.mostrarNoticias();
     })
-    .catch(error => console.error("Error al obtener las noticias: " + error.message));
+    .catch(() => noticias.mostrarError());
