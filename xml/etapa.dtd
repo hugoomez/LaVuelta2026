@@ -19,19 +19,19 @@
 <!ELEMENT referencia4 (#PCDATA)>
 <!ELEMENT referencia5 (#PCDATA)>
 
-<!ELEMENT galeriaFotos (foto1, foto2, foto3, foto4, foto5)>
+<!ELEMENT galeriaFotos (foto1, foto2?, foto3?, foto4?, foto5?)>
 <!ELEMENT foto1 (#PCDATA)>
 <!ELEMENT foto2 (#PCDATA)>
 <!ELEMENT foto3 (#PCDATA)>
 <!ELEMENT foto4 (#PCDATA)>
 <!ELEMENT foto5 (#PCDATA)>
 
-<!ELEMENT galeriaVideos (video1, video2, video3)>
+<!ELEMENT galeriaVideos (video1, video2?, video3?)>
 <!ELEMENT video1 (#PCDATA)>
 <!ELEMENT video2 (#PCDATA)>
 <!ELEMENT video3 (#PCDATA)>
 
-<!ELEMENT galeriaSonidos (sonido1, sonido2, sonido3)>
+<!ELEMENT galeriaSonidos (sonido1, sonido2?, sonido3?)>
 <!ELEMENT sonido1 (#PCDATA)>
 <!ELEMENT sonido2 (#PCDATA)>
 <!ELEMENT sonido3 (#PCDATA)>

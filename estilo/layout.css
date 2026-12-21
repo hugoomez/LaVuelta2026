@@ -77,7 +77,11 @@ header > nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1em;
+}
+
+/* Especificidad: 003 */
+header > nav > a {
+    margin: 0.25em 0.5em;
 }
 
 /* Especificidad: 001 */
@@ -204,7 +208,7 @@ main > section > div {
     nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         flex-direction: column;
-        gap: 1.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
+        gap: 1.5em;
     }
 
     /* Especificidad: 002 */
@@ -221,24 +225,23 @@ main > section > div {
 @media (max-width: 768px) {
     /* Especificidad: 002 */
     header > button {
-        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original block de la media query de tabletas */
         margin-bottom: 0.5em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em */
     }
 
     /* Especificidad: 002 */
     header > nav {
-        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original flex */
+        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none de la media query de tabletas */
     }
 
     /* Especificidad: 011 */
     nav.abierto {
-        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
-        gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1.5em */
+        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original flex de la media query de tabletas */
     }
 
     /* Especificidad: 003 */
     section:has(article + article) {
-        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) */
     }
 
     /* Especificidad: 003, 003 */

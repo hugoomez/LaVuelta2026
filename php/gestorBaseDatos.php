@@ -369,26 +369,32 @@ class GestorBaseDatos
     /* Obtiene la última etapa cargada y devuelve los datos de todas las clasificaciones */
     public function obtenerDatosClasificaciones(): array
     {
-        $conexion = $this->conectarBaseDatos();
+        $conexion = null;
+        try {
+            $conexion = $this->conectarBaseDatos();
 
-        $resultado = $conexion->query($this->leerScriptSQL("consultarUltimaEtapa.sql"));
-        $fila = $resultado->fetch_assoc();
-        $ultimaEtapa = (int) ($fila["ultima"] ?? 0);
+            $resultado = $conexion->query($this->leerScriptSQL("consultarUltimaEtapa.sql"));
+            $fila = $resultado->fetch_assoc();
+            $ultimaEtapa = (int) ($fila["ultima"] ?? 0);
 
-        $datos = ['etapaActual' => $ultimaEtapa, 'infoEtapa' => '', 'etapa' => [], 'general' => [], 'equipos' => []];
+            $datos = ['etapaActual' => $ultimaEtapa, 'infoEtapa' => '', 'etapa' => [], 'general' => [], 'equipos' => []];
 
-        if ($ultimaEtapa > 0) {
-            $datos['infoEtapa'] = $this->obtenerInfoEtapa($conexion, $ultimaEtapa);
-            $datos['etapa'] = $this->obtenerClasificacionEtapaIndividual($conexion, $ultimaEtapa);
-            $datos['general'] = $this->obtenerClasificacionGeneral($conexion, $ultimaEtapa);
-            $datos['equipos'] = $this->obtenerClasificacionEquipos($conexion, $ultimaEtapa);
+            if ($ultimaEtapa > 0) {
+                $datos['infoEtapa'] = $this->obtenerInfoEtapa($conexion, $ultimaEtapa);
+                $datos['etapa'] = $this->obtenerClasificacionEtapaIndividual($conexion, $ultimaEtapa);
+                $datos['general'] = $this->obtenerClasificacionGeneral($conexion, $ultimaEtapa);
+                $datos['equipos'] = $this->obtenerClasificacionEquipos($conexion, $ultimaEtapa);
+            }
+
+            return $datos;
+        } finally {
+            if ($conexion !== null) {
+                $conexion->close();
+            }
         }
-
-        $conexion->close();
-        return $datos;
     }
 
-    /* Devuelve el texto "Salida > Llegada - dd/mm/aaaa" de una etapa */
+    /* Devuelve el texto "Salida > Llegada – dd/mm/aaaa" de una etapa */
     private function obtenerInfoEtapa(mysqli $conexion, int $etapa): string
     {
         $sentencia = $conexion->prepare($this->leerScriptSQL("consultarInfoEtapa.sql"));
@@ -402,7 +408,7 @@ class GestorBaseDatos
         }
 
         $fecha = date("d/m/Y", strtotime($fila["fecha"]));
-        return $fila["salida"] . " > " . $fila["llegada"] . " - " . $fecha;
+        return $fila["salida"] . " > " . $fila["llegada"] . " – " . $fecha;
     }
 
     /* Clasificación individual de una etapa */

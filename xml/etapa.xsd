@@ -132,6 +132,7 @@
 			<xs:enumeration value="1" />
 			<xs:enumeration value="2" />
 			<xs:enumeration value="3" />
+			<xs:enumeration value="bonificados" />
 		</xs:restriction>
 	</xs:simpleType>
 
@@ -198,10 +199,10 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element ref="foto1" />
-				<xs:element ref="foto2" />
-				<xs:element ref="foto3" />
-				<xs:element ref="foto4" />
-				<xs:element ref="foto5" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="foto2" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="foto3" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="foto4" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="foto5" />
 			</xs:sequence>
 		</xs:complexType>
 		<xs:unique name="fotoUnica">
@@ -218,8 +219,8 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element ref="video1" />
-				<xs:element ref="video2" />
-				<xs:element ref="video3" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="video2" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="video3" />
 			</xs:sequence>
 		</xs:complexType>
 		<xs:unique name="videoUnico">
@@ -234,8 +235,8 @@
 		<xs:complexType>
 			<xs:sequence>
 				<xs:element ref="sonido1" />
-				<xs:element ref="sonido2" />
-				<xs:element ref="sonido3" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="sonido2" />
+				<xs:element minOccurs="0" maxOccurs="1" ref="sonido3" />
 			</xs:sequence>
 		</xs:complexType>
 		<xs:unique name="sonidoUnico">
