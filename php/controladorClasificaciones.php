@@ -62,7 +62,7 @@ class ControladorClasificaciones
             $textoSeguro = htmlspecialchars($contenidoPre);
             $html .= "<section>\n"
                    . "    <h3>$subtitulo</h3>\n"
-                   . "    <pre>$textoSeguro</pre>\n"
+                   . "    <pre tabindex=\"0\">$textoSeguro</pre>\n"
                    . "    <p><a href=\"#top\">Volver arriba</a></p>\n"
                    . "</section>\n";
         }
